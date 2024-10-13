@@ -1,7 +1,4 @@
-export function toHexString(byteArray: ArrayLike<number>) {
-  return Array.prototype.map
-    .call(byteArray, function (byte) {
-      return ("0" + (byte & 0xff).toString(16)).slice(-2);
-    })
-    .join("");
+export function toHexString(byteArray: ArrayLike<number>): string {
+  return Array.from(byteArray)
+    .reduce((hex, byte) => hex + ((byte & 0xff).toString(16).padStart(2, '0')), '');
 }
